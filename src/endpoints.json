@@ -128,6 +128,20 @@
     "llmTip": "Forward a message from a shared mailbox preserving full HTML formatting and attachments. The 'user-id' is the shared mailbox email address. 'toRecipients' is required. The 'comment' field adds text above the forwarded content. Requires Send As permission on the shared mailbox in Exchange."
   },
   {
+    "pathPattern": "/users/{user-id}/messages/{message-id}",
+    "method": "patch",
+    "toolName": "update-shared-mailbox-message",
+    "workScopes": ["Mail.ReadWrite.Shared"],
+    "llmTip": "Update a message in a shared mailbox: mark as read (isRead=true), set/clear flag, categories, importance, etc. The 'user-id' is the shared mailbox email address. Body is a partial Message object — only include the fields you want to change. Requires Mail.ReadWrite.Shared scope and Full Access on the shared mailbox."
+  },
+  {
+    "pathPattern": "/users/{user-id}/messages/{message-id}/move",
+    "method": "post",
+    "toolName": "move-shared-mailbox-message",
+    "workScopes": ["Mail.ReadWrite.Shared"],
+    "llmTip": "Move a message in a shared mailbox to another folder. 'destinationId' accepts a folder id or a well-known name (inbox, drafts, sentitems, deleteditems, junkemail, archive). The 'user-id' is the shared mailbox email address. Returns the moved message with its new id. Requires Mail.ReadWrite.Shared scope and Full Access on the shared mailbox."
+  },
+  {
     "pathPattern": "/users",
     "method": "get",
     "toolName": "list-users",
